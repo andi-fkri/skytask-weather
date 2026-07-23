@@ -17,47 +17,6 @@ Aplikasi backend REST API dan Web Dashboard modern yang dibangun untuk memenuhi 
 
 ---
 
-## 🛠️ Fitur & Arsitektur Utama
-
-### 1. Skema Database
-
-#### **Tabel / Entitas User (`users`)**:
-- `id`: Unique Identifier (Integer AUTO_INCREMENT / UUID)
-- `username`: String (unik)
-- `email`: String (unik, huruf kecil)
-- `password_hash`: String (di-hash dengan bcrypt)
-- `created_at`: Datetime
-
-#### **Tabel / Entitas Task (`tasks`)**:
-- `id`: Unique Identifier (Integer AUTO_INCREMENT / UUID)
-- `user_id` / `userId`: Foreign key yang merujuk ke `User`
-- `title`: String (Judul Tugas)
-- `description`: Text (Deskripsi Tugas)
-- `priority`: Enum (`low`, `medium`, `high`)
-- `status`: Enum (`pending`, `in_progress`, `completed`)
-- `due_date`: Date (Tanggal Jatuh Tempo)
-- `location_name` / `city`: String (Nama Kota/Lokasi)
-- `latitude` & `longitude`: Decimal / Float (Koordinat Lokasi)
-- `weather_info`: JSON String (Data Cuaca dari Open-Meteo)
-- `created_at` & `updated_at`: Datetime
-
----
-
-### 2. Daftar Endpoint API
-
-| Method | Endpoint | Deskripsi | Autentikasi |
-|---|---|---|---|
-| `POST` | `/auth/register` / `/api/auth/register` | Mendaftarkan pengguna baru (password di-hash dengan bcrypt) | Tidak |
-| `POST` | `/auth/login` / `/api/auth/login` | Login pengguna & mengembalikan JWT Access Token | Tidak |
-| `POST` | `/auth/logout` / `/api/auth/logout` | Logout sesi pengguna | Ya (Bearer Token) |
-| `GET` | `/auth/profile` / `/api/auth/profile` | Mengambil data profil pengguna yang sedang login | Ya (Bearer Token) |
-| `GET` | `/tasks` / `/api/tasks` | Mengambil semua daftar tugas milik pengguna yang sedang login | Ya (Bearer Token) |
-| `POST` | `/tasks` / `/api/tasks` | Membuat tugas baru & otomatis mengambil data cuaca dari Open-Meteo | Ya (Bearer Token) |
-| `PUT` / `PATCH` | `/tasks/:id` / `/api/tasks/:id` | Memperbarui data tugas (`status`, `title`, `priority`, dll) | Ya (Bearer Token) |
-| `DELETE` | `/tasks/:id` / `/api/tasks/:id` | Menghapus tugas berdasarkan ID | Ya (Bearer Token) |
-
----
-
 ## 🧠 Keputusan Teknis & Penjelasan Arsitektur
 
 ### A. Pendekatan Sesi & Logout
