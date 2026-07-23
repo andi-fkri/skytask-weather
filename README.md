@@ -74,16 +74,6 @@ Salin file `.env.example` menjadi `.env`:
 ```bash
 cp .env.example .env
 ```
-Isi file `.env`:
-```env
-PORT=5000
-DB_HOST=localhost
-DB_PORT=3306
-DB_USER=root
-DB_PASSWORD=
-DB_NAME=task_manager_weather
-JWT_SECRET=supersecretkey_taskmanager_openmeteo_2026
-```
 
 ### 3. Inisialisasi Database
 Jika menggunakan MySQL, buat database bernama `task_manager_weather` atau jalankan file [`schema.sql`](file:///c:/Users/afikr/.gemini/antigravity-ide/scratch/task-manager-weather/schema.sql).
