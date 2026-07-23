@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+
+# Environment variables (JANGAN dicommit ke Git!)
+.env
+
+# Database file SQLite
+prisma/dev.db
+prisma/dev.db-journal
+prisma/*.db
+prisma/*.db-journal
+
+# Build output
+dist/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Temporary scripts
+list_users.js

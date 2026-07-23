@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkyTask - Task Manager & Open-Meteo Weather</title>
+  <meta name="description" content="Task Manager REST API with Automated Open-Meteo Weather Integration">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+
+  <!-- AUTH SECTION -->
+  <div id="authContainer" class="auth-wrapper">
+    <div class="auth-card glass-panel">
+      <div class="auth-header">
+        <div class="app-logo">
+          <span class="logo-icon">🌤️</span>
+          <h2>SkyTask</h2>
+        </div>
+        <p class="subtitle" id="authSubtitle">Task Manager REST API & Weather Integration</p>
+      </div>
+
+      <div class="auth-tabs">
+        <button id="tabLogin" class="tab-btn active" onclick="switchAuthTab('login')">Login</button>
+        <button id="tabRegister" class="tab-btn" onclick="switchAuthTab('register')">Register</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="loginForm" class="auth-form active" onsubmit="handleLogin(event)">
+        <div class="input-group">
+          <label for="loginEmail">Email</label>
+          <div class="input-wrapper">
+            <span class="input-icon">✉️</span>
+            <input type="email" id="loginEmail" placeholder="user@example.com" required>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="loginPassword">Password</label>
+          <div class="input-wrapper">
+            <span class="input-icon">🔒</span>
+            <input type="password" id="loginPassword" placeholder="••••••••" required>
+          </div>
+        </div>
+
+        <div id="loginAlert" class="alert-box error hidden"></div>
+
+        <button type="submit" id="btnLoginSubmit" class="btn btn-primary btn-full">
+          <span>Login to Account</span>
+        </button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="registerForm" class="auth-form" onsubmit="handleRegister(event)">
+        <div class="input-group">
+          <label for="regEmail">Email</label>
+          <div class="input-wrapper">
+            <span class="input-icon">✉️</span>
+            <input type="email" id="regEmail" placeholder="user@example.com" required>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="regPassword">Password</label>
+          <div class="input-wrapper">
+            <span class="input-icon">🔒</span>
+            <input type="password" id="regPassword" placeholder="Minimum 6 characters" required minlength="6">
+          </div>
+        </div>
+
+        <div id="registerAlert" class="alert-box error hidden"></div>
+
+        <button type="submit" id="btnRegisterSubmit" class="btn btn-primary btn-full">
+          <span>Create Account</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- DASHBOARD SECTION -->
+  <div id="dashboardContainer" class="dashboard-wrapper hidden">
+    <header class="navbar glass-panel">
+      <div class="nav-brand">
+        <span class="logo-icon">🌤️</span>
+        <span class="brand-name">SkyTask</span>
+      </div>
+
+      <div class="nav-user">
+        <div class="user-info">
+          <span id="userEmailDisplay" class="user-email">email@domain.com</span>
+        </div>
+        <button class="btn btn-logout" onclick="handleLogout()" title="Logout">
+          🚪 <span>Logout</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <div class="action-bar glass-panel">
+        <div class="search-filter-group">
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="taskSearchInput" placeholder="Search task title or city..." oninput="filterTasks()">
+          </div>
+
+          <div class="filter-tabs">
+            <button class="filter-btn active" data-filter="all" onclick="setFilter('all', this)">All</button>
+            <button class="filter-btn" data-filter="pending" onclick="setFilter('pending', this)">Pending</button>
+            <button class="filter-btn" data-filter="completed" onclick="setFilter('completed', this)">Completed</button>
+          </div>
+        </div>
+
+        <button class="btn btn-accent btn-add" onclick="openTaskModal()">
+          <span>➕ Add Task</span>
+        </button>
+      </div>
+
+      <!-- Stats Grid -->
+      <div class="stats-grid">
+        <div class="stat-card glass-panel">
+          <div class="stat-icon icon-total">📋</div>
+          <div class="stat-data">
+            <span id="statTotal" class="stat-number">0</span>
+            <span class="stat-label">Total Tasks</span>
+          </div>
+        </div>
+
+        <div class="stat-card glass-panel">
+          <div class="stat-icon icon-pending">⏳</div>
+          <div class="stat-data">
+            <span id="statPending" class="stat-number">0</span>
+            <span class="stat-label">Pending</span>
+          </div>
+        </div>
+
+        <div class="stat-card glass-panel">
+          <div class="stat-icon icon-completed">✅</div>
+          <div class="stat-data">
+            <span id="statCompleted" class="stat-number">0</span>
+            <span class="stat-label">Completed</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tasks List Grid -->
+      <div id="tasksGrid" class="tasks-grid"></div>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="empty-state glass-panel hidden">
+        <div class="empty-illustration">🌤️📝</div>
+        <h3>No Tasks Found</h3>
+        <p>Create your first task with a city location to automatically fetch real-time weather from Open-Meteo.</p>
+        <button class="btn btn-primary" onclick="openTaskModal()">➕ Create First Task</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- TASK MODAL -->
+  <div id="taskModal" class="modal-overlay hidden">
+    <div class="modal-card glass-panel">
+      <div class="modal-header">
+        <h3 id="modalTitle">Create New Task</h3>
+        <button class="btn-close" onclick="closeTaskModal()">✕</button>
+      </div>
+
+      <form id="taskForm" onsubmit="handleSaveTask(event)">
+        <input type="hidden" id="taskId">
+        
+        <div class="form-group">
+          <label for="taskTitleInput">Task Title <span class="required">*</span></label>
+          <input type="text" id="taskTitleInput" placeholder="e.g. Client Onsite Meeting" required>
+        </div>
+
+        <div class="form-group">
+          <label for="taskCityInput">City (Open-Meteo Weather) <span class="required">*</span></label>
+          <input type="text" id="taskCityInput" placeholder="e.g. Makassar, Jakarta, Tokyo, London..." required>
+        </div>
+
+        <div id="taskFormAlert" class="alert-box error hidden"></div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeTaskModal()">Cancel</button>
+          <button type="submit" id="btnSaveTask" class="btn btn-primary">
+            <span>Save Task</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
